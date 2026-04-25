@@ -1,0 +1,78 @@
+/**
+ * Responsive Product Grid Fix
+ *
+ * Ensures consistent product card layout across all screen sizes.
+ * Compatible with Shopify OS 2.0 and vintage themes.
+ */
+
+/* Base grid layout */
+.collection-product-list,
+.product-grid,
+#product-grid {
+  display: grid;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 1200px) {
+  .collection-product-list,
+  .product-grid,
+  #product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablet landscape: 3 columns */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .collection-product-list,
+  .product-grid,
+  #product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet portrait: 2 columns */
+@media (min-width: 480px) and (max-width: 767px) {
+  .collection-product-list,
+  .product-grid,
+  #product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 0 16px;
+  }
+}
+
+/* Mobile: 1 column with side-by-side option */
+@media (max-width: 479px) {
+  .collection-product-list,
+  .product-grid,
+  #product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 12px;
+  }
+}
+
+/* Consistent card styling */
+.product-card,
+.grid__item,
+.collection-product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image aspect ratio consistency */
+.product-card img,
+.grid__item img,
+.collection-product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Price alignment */
+.product-card .price,
+.grid__item .price {
+  margin-top: auto;
+}

@@ -1,0 +1,45 @@
+{% comment %}
+  Mobile Menu Fix
+
+  Fixes hamburger menu not closing after navigation.
+  Add {% render 'mobile-menu-fix' %} to theme.liquid before </body>
+{% endcomment %}
+
+<script>
+(function() {
+  'use strict';
+
+  var menuToggle = document.querySelector('.mobile-menu-toggle, .header__icon--menu, [data-menu-toggle]');
+  var mobileMenu = document.querySelector('.mobile-menu, .menu-drawer, #menu-drawer');
+
+  if (!menuToggle || !mobileMenu) return;
+
+  // Close menu when a navigation link is clicked
+  var menuLinks = mobileMenu.querySelectorAll('a');
+  menuLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      closeMenu();
+    });
+  });
+
+  // Close menu on overlay click
+  var overlay = document.querySelector('.menu-overlay, .menu-drawer__overlay');
+  if (overlay) {
+    overlay.addEventListener('click', closeMenu);
+  }
+
+  // Close menu on escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeMenu();
+    }
+  });
+
+  function closeMenu() {
+    mobileMenu.classList.remove('is-open', 'active');
+    menuToggle.classList.remove('is-open', 'active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('overflow-hidden', 'menu-open');
+  }
+})();
+</script>
